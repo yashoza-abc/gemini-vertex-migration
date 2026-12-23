@@ -4,7 +4,10 @@ Install: pip install google-genai
 """
 
 import os
+from dotenv import load_dotenv
 from google import genai
+
+load_dotenv()
 
 # ------------------------------------------------------------
 # 1. BEFORE: Gemini Developer API (generativelanguage.googleapis.com)

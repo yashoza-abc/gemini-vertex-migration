@@ -12,7 +12,11 @@ Prerequisites:
 """
 
 import os
+from dotenv import load_dotenv
 from google import genai
+from google.genai import types
+
+load_dotenv()
 
 # Uses Google Cloud Application Default Credentials (ADC) instead of an API key
 client = genai.Client(
@@ -24,5 +28,9 @@ client = genai.Client(
 response = client.models.generate_content(
     model="gemini-2.5-flash",
     contents="Explain cloud migration in one sentence.",
+    config=types.GenerateContentConfig(
+        # Disable thinking for faster responses on simple prompts
+        thinking_config=types.ThinkingConfig(thinking_budget=0),
+    ),
 )
 print(response.text)
