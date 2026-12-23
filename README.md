@@ -143,7 +143,9 @@ pip install -r requirements.txt
 # 1. Install dependencies
 pip install -r requirements.txt
 
-# 2. Make sure you have edited your .env file (copy .env.example to .env if needed), then run:
+# 2. Make sure you have edited your .env file (copy .env.example to .env if needed), then run the Gemini Developer API code:
 python 01_gemini_developer_api.py
+
+# 3. Run the Vertex AI code:
 python 02_vertex_ai.py
 ```
