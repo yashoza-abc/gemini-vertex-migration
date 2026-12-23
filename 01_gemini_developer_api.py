@@ -22,7 +22,7 @@ client = genai.Client(
 )
 
 response = client.models.generate_content(
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash",
     contents="Explain cloud migration in one sentence.",
     config=types.GenerateContentConfig(
         # Disable thinking for faster responses on simple prompts

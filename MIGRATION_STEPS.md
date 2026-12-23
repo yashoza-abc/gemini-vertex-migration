@@ -4,6 +4,16 @@ Follow these steps to migrate your Python application from the Gemini Developer 
 
 ---
 
+## 0. Prerequisites
+- **Python 3.10+** installed.
+- **Google Cloud CLI (`gcloud`)** installed:
+  - **Windows:** `winget install Google.CloudSDK`
+  - **macOS:** `brew install --cask google-cloud-sdk`
+  - **Linux / Other:** See the [official `gcloud` install docs](https://cloud.google.com/sdk/docs/install).
+  - Initialize and sign in with `gcloud init`.
+
+---
+
 ## 1. Google Cloud Project Setup
 1. **Select or create a GCP project** (you can reuse the project already linked to your AI Studio API key, or create a new one).
 2. **Enable billing** on that project in the Google Cloud Console.
@@ -13,7 +23,18 @@ Follow these steps to migrate your Python application from the Gemini Developer 
    ```
 
 ## 2. Authentication & Permissions (Replacing `GEMINI_API_KEY`)
-4. **Grant IAM permission:** Assign the **Vertex AI User** role (`roles/aiplatform.user`) to your user account or production service account.
+4. **Grant IAM permission:** Assign the **Vertex AI User** role (`roles/aiplatform.user`) to your user account or production service account:
+   ```bash
+   # For a user account:
+   gcloud projects add-iam-policy-binding YOUR_GCP_PROJECT_ID \
+       --member="user:YOUR_EMAIL@example.com" \
+       --role="roles/aiplatform.user"
+
+   # For a service account:
+   gcloud projects add-iam-policy-binding YOUR_GCP_PROJECT_ID \
+       --member="serviceAccount:YOUR_SA_NAME@YOUR_GCP_PROJECT_ID.iam.gserviceaccount.com" \
+       --role="roles/aiplatform.user"
+   ```
 5. **Authenticate locally (for development):**
    ```bash
    gcloud auth application-default login
@@ -40,10 +61,19 @@ Follow these steps to migrate your Python application from the Gemini Developer 
 9. **Update file uploads (if applicable):** If your app uses `client.files.upload(...)`, move those files to a Google Cloud Storage (GCS) bucket and pass `gs://bucket/file` URIs via `types.Part.from_uri(...)`.
 10. **Re-run fine-tuning (if applicable):** Any models tuned in AI Studio must be re-trained in Vertex AI using training data stored in GCS.
 
-## 4. Test
-11. **Run `migration_guide.py`** with your project ID:
+## 4. Test & Run the Files
+11. **Install dependencies:**
+    ```powershell
+    pip install -r requirements.txt
+    ```
+12. **Run the Gemini Developer API example** ([01_gemini_developer_api.py](01_gemini_developer_api.py)):
+    ```powershell
+    $env:GEMINI_API_KEY="YOUR_API_KEY"
+    python 01_gemini_developer_api.py
+    ```
+13. **Run the Vertex AI example** ([02_vertex_ai.py](02_vertex_ai.py)):
     ```powershell
     $env:GOOGLE_CLOUD_PROJECT="YOUR_GCP_PROJECT_ID"
-    $env:GOOGLE_CLOUD_LOCATION="global"
-    python migration_guide.py
+    $env:GOOGLE_CLOUD_LOCATION="asia-south1"   # or "global"
+    python 02_vertex_ai.py
     ```

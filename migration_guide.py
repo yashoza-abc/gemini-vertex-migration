@@ -31,7 +31,7 @@ client = genai.Client(
 # 3. Your generation code stays exactly the same!
 # ------------------------------------------------------------
 response = client.models.generate_content(
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash",
     contents="Explain cloud migration in one sentence.",
 )
 print(response.text)

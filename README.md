@@ -4,6 +4,29 @@ This folder contains starter Python code ([migration_guide.py](migration_guide.p
 
 ---
 
+## 0. Prerequisites
+
+Before starting, ensure you have:
+- **Python 3.10+** installed (`python --version`)
+- **A Google Cloud Project** with an active billing account
+- **Google Cloud CLI (`gcloud`)** installed and initialized:
+  - **Windows (winget):**
+    ```powershell
+    winget install Google.CloudSDK
+    ```
+  - **macOS (Homebrew):**
+    ```bash
+    brew install --cask google-cloud-sdk
+    ```
+  - **Linux / Other:** Follow the [Google Cloud CLI installation guide](https://cloud.google.com/sdk/docs/install).
+  - Verify installation and sign in:
+    ```bash
+    gcloud --version
+    gcloud init
+    ```
+
+---
+
 ## 1. Key Differences at a Glance
 
 | Aspect | Gemini Developer API (AI Studio) | Gemini Platform API (Vertex AI) |
@@ -24,7 +47,19 @@ This folder contains starter Python code ([migration_guide.py](migration_guide.p
    gcloud services enable aiplatform.googleapis.com --project="YOUR_GCP_PROJECT_ID"
    ```
 2. **Verify Billing:** Ensure an active billing account is linked to `YOUR_GCP_PROJECT_ID`.
-3. **Grant IAM Permissions:** Assign the **Vertex AI User** role (`roles/aiplatform.user`) to your developer account or production service account.
+3. **Grant IAM Permissions:** Assign the **Vertex AI User** role (`roles/aiplatform.user`) to your developer account or production service account:
+   - **For a user account:**
+     ```bash
+     gcloud projects add-iam-policy-binding YOUR_GCP_PROJECT_ID \
+         --member="user:YOUR_EMAIL@example.com" \
+         --role="roles/aiplatform.user"
+     ```
+   - **For a service account:**
+     ```bash
+     gcloud projects add-iam-policy-binding YOUR_GCP_PROJECT_ID \
+         --member="serviceAccount:YOUR_SA_NAME@YOUR_GCP_PROJECT_ID.iam.gserviceaccount.com" \
+         --role="roles/aiplatform.user"
+     ```
 4. **Authenticate:**
    - **Local development:**
      ```bash
@@ -103,3 +138,21 @@ pip install -r requirements.txt
   Verify that `aiplatform.googleapis.com` is enabled on the project, billing is active, and your user or service account has the **Vertex AI User** role (`roles/aiplatform.user`).
 - **Quotas & Rate Limits:**
   Vertex AI uses Google Cloud project quotas (Dynamic Shared Quota or Provisioned Throughput) rather than AI Studio API key limits. Check **IAM & Admin > Quotas** in the Google Cloud Console if you hit `429` errors.
+
+---
+
+## 6. Quick Command Summary (Run the Files)
+
+```powershell
+# 1. Install dependencies
+pip install -r requirements.txt
+
+# 2. Run the Gemini Developer API example
+$env:GEMINI_API_KEY="your-api-key"
+python 01_gemini_developer_api.py
+
+# 3. Run the Vertex AI example
+$env:GOOGLE_CLOUD_PROJECT="your-gcp-project-id"
+$env:GOOGLE_CLOUD_LOCATION="asia-south1"   # or "global"
+python 02_vertex_ai.py
+```
