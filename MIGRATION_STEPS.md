@@ -67,13 +67,12 @@ Follow these steps to migrate your Python application from the Gemini Developer 
     pip install -r requirements.txt
     ```
 12. **Run the Gemini Developer API example** ([01_gemini_developer_api.py](01_gemini_developer_api.py)):
+    Make sure `GEMINI_API_KEY` is set in your `.env` file (copy [.env.example](.env.example) to `.env` if not yet added), then run:
     ```powershell
-    $env:GEMINI_API_KEY="YOUR_API_KEY"
     python 01_gemini_developer_api.py
     ```
 13. **Run the Vertex AI example** ([02_vertex_ai.py](02_vertex_ai.py)):
+    Make sure `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION` (e.g., `global` or `asia-south1`) are set in your `.env` file (copy [.env.example](.env.example) to `.env` if not yet added), then run:
     ```powershell
-    $env:GOOGLE_CLOUD_PROJECT="YOUR_GCP_PROJECT_ID"
-    $env:GOOGLE_CLOUD_LOCATION="asia-south1"   # or "global"
     python 02_vertex_ai.py
     ```

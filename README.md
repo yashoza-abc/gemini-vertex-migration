@@ -66,10 +66,7 @@ Before starting, ensure you have:
      gcloud auth application-default login
      ```
    - **GCP-hosted workloads (Cloud Run, GKE, Compute Engine):** Attach a Service Account with `roles/aiplatform.user`—ADC detects it automatically.
-   - **External servers:** Download a Service Account JSON key (with `roles/aiplatform.user`) and set:
-     ```powershell
-     $env:GOOGLE_APPLICATION_CREDENTIALS="C:\path\to\service-account.json"
-     ```
+   - **External servers:** Download a Service Account JSON key (with `roles/aiplatform.user`) and add `GOOGLE_APPLICATION_CREDENTIALS=C:\path\to\service-account.json` to your `.env` file.
 
 ---
 
@@ -91,11 +88,11 @@ client = genai.Client(
 ```
 
 ### Option B: Environment Variables (Zero Code Change)
-Keep `client = genai.Client()` in your code and set:
-```powershell
-$env:GOOGLE_GENAI_USE_VERTEXAI="true"   # or GOOGLE_GENAI_USE_ENTERPRISE="true"
-$env:GOOGLE_CLOUD_PROJECT="YOUR_GCP_PROJECT_ID"
-$env:GOOGLE_CLOUD_LOCATION="global"     # or "us-central1"
+Keep `client = genai.Client()` in your code and edit your `.env` file (copy `.env.example` to `.env` if not yet added):
+```dotenv
+GOOGLE_GENAI_USE_VERTEXAI=true   # or GOOGLE_GENAI_USE_ENTERPRISE=true
+GOOGLE_CLOUD_PROJECT=YOUR_GCP_PROJECT_ID
+GOOGLE_CLOUD_LOCATION=global     # or e.g. asia-south1, us-central1
 ```
 
 ### Legacy SDK Note
@@ -111,15 +108,14 @@ pip install -r requirements.txt
 ```
 
 1. **Test existing Gemini Developer API setup** ([01_gemini_developer_api.py](01_gemini_developer_api.py)):
+   Make sure `GEMINI_API_KEY` is set in your `.env` file (copy `.env.example` to `.env` if not yet added), then run:
    ```powershell
-   $env:GEMINI_API_KEY="your-api-key"
    python 01_gemini_developer_api.py
    ```
 
 2. **Test migrated Vertex AI setup** ([02_vertex_ai.py](02_vertex_ai.py)):
+   Make sure `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION` (e.g., `global` or `asia-south1`) are set in your `.env` file (copy `.env.example` to `.env` if not yet added), then run:
    ```powershell
-   $env:GOOGLE_CLOUD_PROJECT="your-gcp-project-id"
-   $env:GOOGLE_CLOUD_LOCATION="global"
    python 02_vertex_ai.py
    ```
 
@@ -147,12 +143,7 @@ pip install -r requirements.txt
 # 1. Install dependencies
 pip install -r requirements.txt
 
-# 2. Run the Gemini Developer API example
-$env:GEMINI_API_KEY="your-api-key"
+# 2. Make sure you have edited your .env file (copy .env.example to .env if needed), then run:
 python 01_gemini_developer_api.py
-
-# 3. Run the Vertex AI example
-$env:GOOGLE_CLOUD_PROJECT="your-gcp-project-id"
-$env:GOOGLE_CLOUD_LOCATION="asia-south1"   # or "global"
 python 02_vertex_ai.py
 ```
